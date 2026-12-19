@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Contact Elite Barber and book your grooming appointment.">
+    <title>Contact & Booking | Elite Barber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <header class="header"><a class="logo" href="index.html"><span class="logo-mark">E</span> ELITE <span
+                class="gold">BARBER</span></a><button class="menu-toggle" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+        <nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a
+                href="services.html">Services</a><a href="contact.html">Contact</a><a class="nav-book"
+                href="#booking">Book Now ↗</a></nav>
+    </header>
+    <main>
+        <section class="page-hero">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h1>Your chair<br><span>is waiting.</span></h1>
+            <p>Questions, special requests, or ready to book? Reach out and we will help you find a time.</p>
+        </section>
+        <section class="section" id="booking">
+            <div class="two-col">
+                <div>
+                    <p class="eyebrow">BOOK YOUR APPOINTMENT</p>
+                    <h2>Let's get you<br><span class="gold-text">looking sharp.</span></h2>
+                    <p class="copy">Message us on WhatsApp to request a booking. Please include your preferred service
+                        and day. We will confirm your appointment directly.</p><a class="button whatsapp-link"
+                        href="https://wa.me/2349072789682?text=Hi%20Elite%20Barber%2C%20I%27d%20like%20to%20book%20an%20appointment.">MESSAGE
+                        ON WHATSAPP ↗</a>
+                </div>
+                <div class="hours">
+                    <h3>Shop hours</h3>
+                    <p>Graceland Estate, near Odo Bridge, Lagos<br>Last shop on the right before Odo Bridge.</p>
+                    <div class="hours-row"><span>MONDAY – FRIDAY</span><strong>8:00 AM – 10:00 PM</strong></div>
+                    <div class="hours-row"><span>SATURDAY</span><strong>7:30 AM – 10:00 PM</strong></div>
+                    <div class="hours-row"><span>SUNDAY</span><strong>9:00 AM – 10:30 PM</strong></div>
+                </div>
+            </div>
+            <section class="section distance-section" id="distance">
+                <div class="distance-panel">
+                    <div class="distance-intro">
+                        <p class="eyebrow">MOBILE BARBER SERVICE</p>
+                        <h2>At your place.<br><span class="gold-text">From Egbeda.</span></h2>
+                        <p class="copy">Enter your area to estimate the road distance and travel charge for a home
+                            visit. The estimate starts from Egbeda, Lagos.</p>
+                        <div class="origin-pill">📍 STARTING POINT &nbsp; EGBEDA, LAGOS</div>
+                    </div>
+                    <form id="distance-form" class="distance-form"><label for="destination">Choose your area</label><select id="destination" name="destination" required><option value="">Select your area</option><option>Egbeda</option><option>Ikeja</option><option>Agege</option><option>Abule Egba</option><option>Ipaja</option><option>Iyana Ipaja</option><option>Alimosho</option><option>Ikotun</option><option>Isheri</option><option>Oshodi</option><option>Ojodu Berger</option><option>Maryland</option><option>Yaba</option><option>Surulere</option><option>Ojuelegba</option><option>Lekki Phase 1</option><option>Victoria Island</option><option>Ajah</option></select>
+<label for="neighborhood">Choose your neighborhood</label><select id="neighborhood" required disabled><option value="">Choose an area first</option></select>
+<label for="street-address">Choose or type your street</label><input id="street-address" name="street-address" list="area-streets" placeholder="Select neighborhood first" required disabled autocomplete="address-line1"><datalist id="area-streets"></datalist>
+<label for="house-number">House number</label><input id="house-number" name="house-number" placeholder="e.g. 40" required autocomplete="address-line2">
+<label for="service-choice">Choose a
+                            service</label><select id="service-choice">
+                            <option value="5000">Adult haircut — ₦5,000</option>
+                            <option value="3000">Boys haircut (under 12) — ₦3,000</option>
+                            <option value="8000">Girls haircut — ₦8,000</option>
+                            <option value="6000">Adult skin fade — ₦6,000</option>
+                            <option value="5000">Boys skin fade (under 12) — ₦5,000</option>
+                            <option value="2000">Girls style / trim — ₦2,000</option>
+                            <option value="10000">Beard sculpt — ₦10,000</option>
+                            <option value="25000">Adult haircut & beard — ₦25,000</option>
+                            <option value="25000">Tapper fade — ₦25,000</option>
+                        </select><button type="submit" class="button">CALCULATE DISTANCE & PRICE →</button>
+                        <div id="distance-result" class="estimate-result" aria-live="polite">Enter your location to see
+                            the estimated road distance and total.</div><small
+                            class="rate-note">Travel fee: ₦200 per road km, rounded up to the next ₦500. Estimate only;
+                            confirm final fare when booking.</small>
+                    </form>
+  <form id="order-form" class="distance-form order-form" hidden>
+    <p class="eyebrow">COMPLETE YOUR ORDER</p>
+    <h3>Booking details</h3>
+    <div id="order-summary" class="estimate-result success" aria-live="polite"></div>
+    <label for="customer-name">Your name</label>
+    <input id="customer-name" autocomplete="name" required maxlength="100">
+    <label for="customer-phone">Your phone number</label>
+    <input id="customer-phone" type="tel" autocomplete="tel" required maxlength="30">
+    <label for="preferred-day">Preferred date</label>
+    <input id="preferred-day" type="date" required>
+    <label for="order-notes">Notes (optional)</label>
+    <input id="order-notes" maxlength="300">
+    <button class="button" type="submit">ORDER NOW ON WHATSAPP ↗</button>
+    <small class="rate-note" id="order-help">WhatsApp will open. Tap Send to deliver your order. We will confirm your booking and price.</small><p id="order-status" role="status" aria-live="polite"></p>
+  </form>
+  </div>
+            </section>
+            <div class="contact-grid">
+                <article class="contact-card">
+                    <h3>Call the shop</h3>
+                    <p>Prefer to speak with us? Call during business hours.</p><a class="under-link phone-link"
+                        href="tel:+2349072789682">+234 907 278 9682 →</a> <br>
+                        <a class="under-link phone-link"
+                        href="tel:+2349072789682">+234 09163211460→</a>
+                </article>
+                <article class="contact-card">
+                    <h3>Find us</h3>
+                    <p>Graceland Estate, near Odo Bridge, Lagos<br>Last shop on the right before Odo Bridge.</p><a class="under-link map-link"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=Graceland%20Estate%20Odo%20Bridge%20Lagos">SEARCH ON GOOGLE MAPS →</a>
+                </article>
+            </div>
+            <div class="location-block">
+                <div>
+                    <p class="eyebrow">COME ON IN</p>
+                    <h2>Find <span class="gold-text">the shop.</span></h2>
+                    <p class="copy">Graceland Estate, near Odo Bridge, Lagos<br>Last shop on the right before Odo Bridge.</p><a class="under-link" href="https://www.google.com/maps/search/?api=1&amp;query=Graceland%20Estate%20Odo%20Bridge%20Lagos">OPEN IN GOOGLE MAPS ↗</a>
+                </div><iframe title="Map search for Graceland Estate near Odo Bridge" src="https://maps.google.com/maps?q=Graceland%20Estate%20Odo%20Bridge%20Lagos&amp;z=14&amp;output=embed" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><a class="logo" href="index.html"><span class="logo-mark">E</span> ELITE <span
+                class="gold">BARBER</span></a>
+        <p>Classic craft. Modern confidence.</p><span>© <span data-year></span> Elite Barber</span>
+    </footer>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+
+
+
+
