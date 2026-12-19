@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Barber Order Register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f1e8;font:16px/1.55 Arial,sans-serif}main{max-width:900px;margin:auto;padding:32px 18px}h1,h2{font-family:Georgia,serif;color:#d0af73}h1{font-size:clamp(30px,5vw,48px)}textarea,select{width:100%;background:#191919;color:inherit;border:1px solid #66583e;padding:12px;font:inherit}textarea{min-height:180px}button{background:#d0af73;color:#111;border:0;padding:12px 18px;margin:10px 8px 10px 0;font:700 14px Arial;cursor:pointer}article{border:1px solid #66583e;background:#191919;padding:20px;margin:16px 0;overflow-wrap:anywhere}article p{margin:5px 0;white-space:pre-wrap}small{color:#bbb}label{display:block;margin:12px 0}#notice{color:#e1bc78}
+</style>
+</head>
+<body>
+<main>
+<p>ELITE BARBER</p>
+<h1>Order register</h1>
+<p>Copy the order message from WhatsApp, paste it below and select Save order. Orders are stored in this browser on this device. Download a backup regularly.</p>
+<label for="message">WhatsApp order message</label>
+<textarea id="message" placeholder="Paste the full ELITE BARBER ORDER message here"></textarea>
+<button id="save">Save order</button>
+<p id="notice" role="status"></p>
+<h2>Saved orders</h2>
+<button id="csv">Download CSV</button>
+<button id="backup">Download backup</button>
+<label>Restore a backup <input id="restore" type="file" accept=".json,application/json"></label>
+<div id="orders"></div>
+</main>
+<script>
+const key = 'elite-barber-order-register-v1';
+const $ = id => document.getElementById(id);
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+if (!Array.isArray(orders)) orders = [];
+const fields = ['Name','Phone','Service','Address','Service price','Travel fee','Total','Distance km','Preferred day','Notes'];
+function notice(message) { $('notice').textContent = message; }
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify(orders)); return true; }
+  catch { notice('Browser storage is unavailable. Download a backup before closing.'); return false; }
+}
+function render() {
+  const list = $('orders');
+  list.replaceChildren();
+  if (!orders.length) { list.textContent = 'No orders saved yet.'; return; }
+  orders.forEach(order => {
+    const card = document.createElement('article');
+    const heading = document.createElement('h3');
+    heading.textContent = order.Name + ' · ' + order.Service;
+    card.append(heading);
+    fields.forEach(field => {
+      const p = document.createElement('p');
+      const amount = ['Service price','Travel fee','Total'].includes(field) ? '₦' + Number(order[field] || 0).toLocaleString('en-NG') : (order[field] || '—');
+      p.textContent = field + ': ' + amount;
+      card.append(p);
+    });
+    const label = document.createElement('label');
+    label.textContent = 'Order status';
+    const select = document.createElement('select');
+    ['New','Confirmed','Completed','Cancelled'].forEach(status => select.add(new Option(status, status)));
+    select.value = order.status || 'New';
+    select.addEventListener('change', () => { order.status = select.value; if (persist()) notice('Status saved.'); });
+    label.append(select);
+    card.append(label);
+    list.append(card);
+  });
+}
+$('save').addEventListener('click', () => {
+  const message = $('message').value;
+  if (!message.includes('ELITE BARBER ORDER')) { notice('Paste the complete Elite Barber order message first.'); return; }
+  const order = { status: 'New', saved: new Date().toISOString() };
+  fields.forEach(field => {
+    const line = message.split(/\r?\n/).find(s => s.startsWith(field + ':'));
+    order[field] = line ? line.slice(field.length + 1).trim() : '';
+  });
+  if (!order.Name || !order.Service || !order.Address || !order.Total || !Number.isFinite(Number(order.Total))) {
+    notice('The message is missing a name, service, address or total. Copy the full message from WhatsApp.'); return;
+  }
+  orders.unshift(order);
+  const saved = persist();
+  $('message').value = '';
+  render();
+  if (saved) notice('Order saved.');
+});
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], {type}));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('csv').addEventListener('click', () => {
+  const columns = [...fields, 'status', 'saved'];
+  const cell = v => {
+    let s = String(v ?? '');
+    if (/^[=+@\-\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  download('elite-barber-orders.csv', '\ufeff' + [columns.map(cell).join(','), ...orders.map(o => columns.map(c => cell(o[c])).join(','))].join('\r\n'), 'text/csv;charset=utf-8');
+});
+$('backup').addEventListener('click', () => download('elite-barber-orders.json', JSON.stringify(orders, null, 2), 'application/json'));
+$('restore').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data) || !data.every(o => o && typeof o.Name === 'string' && typeof o.Service === 'string')) throw Error();
+    orders = [...data, ...orders];
+    if (persist()) notice('Backup imported. Check for duplicate orders.');
+    render();
+  } catch { notice('Please choose a valid Elite Barber backup.'); }
+  event.target.value = '';
+});
+render();
+</script>
+</body>
+</html>
