@@ -1,0 +1,1 @@
+These folders keep the website styles, JavaScript, and image assets organized. Put your own shop photos here (for example, shop-front.jpg and barber-cut.jpg) and update the image `src` paths in the HTML files to point to `assets/images/your-photo.jpg`. Current gallery photos are loaded from Unsplash URLs, so they require internet access until you replace them with local photos.
